@@ -1,0 +1,61 @@
+{%- comment -%}
+  카테고리 카드 하나. categories 레이아웃에서 사용합니다.
+  params: name, icon, desc, subs(작은 분류 배열)
+{%- endcomment -%}
+
+{% assign name = include.name %}
+{% assign top_posts = site.categories[name] %}
+{% assign top_size = top_posts | size %}
+
+{%- comment -%} 미리 정한 작은 분류 + 실제 글에 쓰인 작은 분류 {%- endcomment -%}
+{% assign subs = '' | split: '' %}
+{% for s in include.subs %}
+  {% assign subs = subs | push: s %}
+{% endfor %}
+{% for post in site.posts %}
+  {% if post.categories[0] == name and post.categories[1] %}
+    {% unless subs contains post.categories[1] %}
+      {% assign subs = subs | push: post.categories[1] %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+
+<section class="cat-card{% if top_size == 0 %} is-empty{% endif %}">
+  <header class="cat-card-head">
+    <span class="cat-icon"><i class="{{ include.icon }} fa-fw"></i></span>
+    <div class="cat-title-wrap">
+      {% if top_size > 0 %}
+        {% capture top_url %}/categories/{{ name | slugify | url_encode }}/{% endcapture %}
+        <a class="cat-title" href="{{ top_url | relative_url }}">{{ name }}</a>
+      {% else %}
+        <span class="cat-title">{{ name }}</span>
+      {% endif %}
+      {% if include.desc != '' %}
+        <p class="cat-desc">{{ include.desc }}</p>
+      {% endif %}
+    </div>
+    <span class="cat-count">{{ top_size }}</span>
+  </header>
+
+  {% assign subs_size = subs | size %}
+  {% if subs_size > 0 %}
+    <ul class="cat-subs">
+      {% for sub in subs %}
+        {% assign sub_size = 0 %}
+        {% for post in top_posts %}
+          {% if post.categories[1] == sub %}
+            {% assign sub_size = sub_size | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+        <li>
+          {% if sub_size > 0 %}
+            {% capture sub_url %}/categories/{{ sub | slugify | url_encode }}/{% endcapture %}
+            <a class="cat-chip" href="{{ sub_url | relative_url }}">{{ sub }}<span>{{ sub_size }}</span></a>
+          {% else %}
+            <span class="cat-chip is-empty">{{ sub }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

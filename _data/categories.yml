@@ -1,0 +1,37 @@
+# 블로그 카테고리 체계
+#
+# 글 머리말에는 [큰 분류, 작은 분류] 두 단계로 적습니다.
+#   예) categories: [공부, 운영체제]
+#       categories: [코딩테스트, 백준]
+#
+# - name: 큰 분류 이름 (글의 categories 첫 번째 값과 똑같이 적어야 묶입니다)
+# - icon: Font Awesome 아이콘 클래스
+# - desc: 카테고리 페이지에 보이는 한 줄 설명
+# - subs: 미리 정해 둔 작은 분류. 여기 없는 작은 분류를 써도 자동으로 표시됩니다.
+#
+# 아직 글이 없는 분류는 흐리게 표시되고, 첫 글을 쓰면 자동으로 링크가 생깁니다.
+
+- name: 공부
+  icon: fas fa-book
+  desc: 컴퓨터일반·CS 이론과 자격증 공부 정리
+  subs: [컴퓨터일반, 자료구조, 운영체제, 네트워크, 데이터베이스, 보안, 자격증]
+
+- name: AI
+  icon: fas fa-robot
+  desc: LLM, RAG, 머신러닝을 공부하고 써 본 기록
+  subs: [LLM, RAG, 머신러닝, 프롬프트]
+
+- name: 코딩테스트
+  icon: fas fa-code
+  desc: 알고리즘 문제 풀이와 유형 정리
+  subs: [백준, 프로그래머스, 알고리즘]
+
+- name: 개발기록
+  icon: fas fa-laptop-code
+  desc: 프로젝트 진행, 트러블슈팅, 개발 환경 설정
+  subs: [프로젝트, 트러블슈팅, 개발환경]
+
+- name: 일상
+  icon: fas fa-mug-hot
+  desc: 회고, 생각, 블로그 공지
+  subs: [회고, 생각, 공지]

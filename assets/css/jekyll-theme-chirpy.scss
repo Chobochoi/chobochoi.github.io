@@ -1,0 +1,404 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ==========================================================================
+   하루하루 기록 - 블랙 테마
+   Chirpy 다크 모드 색을 블랙 계열로 덮어쓰고, 배경과 카테고리 화면을 꾸밉니다.
+   색을 바꾸고 싶으면 아래 :root 의 변수만 고치면 됩니다.
+   ========================================================================== */
+
+:root[data-bs-theme='dark'] {
+  /* 포인트 색 (링크, 강조) */
+  --accent: rgb(150 178 235);
+  --accent-soft: rgb(150 178 235 / 12%);
+
+  /* 바탕 */
+  --main-bg: #0a0a0b;
+  --mask-bg: #1a1a1c;
+  --main-border-color: #1c1c1f;
+
+  /* 글자 */
+  --text-color: #c4c4c8;
+  --text-muted-color: #7c7c82;
+  --text-muted-highlight-color: #a8a8ae;
+  --heading-color: #ececef;
+  --label-color: #9a9aa0;
+  --blockquote-border-color: #2c2c30;
+  --blockquote-text-color: #8a8a90;
+  --link-color: var(--accent);
+  --link-underline-color: rgb(150 178 235 / 35%);
+
+  /* 버튼, 카드 */
+  --button-bg: #121214;
+  --btn-border-color: #222226;
+  --btn-backtotop-border-color: #1c1c1f;
+  --card-header-bg: #121214;
+  --card-bg: #101012;
+  --card-hover-bg: #17171a;
+  --card-shadow: 0 0 0 1px #1d1d21;
+  --img-bg: #0e0e10;
+  --menu-bg: #111113;
+  --menu-border-color: #26262a;
+  --menu-highlight-bg: rgb(255 255 255 / 5%);
+
+  /* 사이드바 */
+  --site-title-color: #f2f2f4;
+  --site-subtitle-color: #6e6e74;
+  --sidebar-bg: #050506;
+  --sidebar-border-color: #161618;
+  --sidebar-muted-color: #77777d;
+  --sidebar-active-color: #ffffff;
+  --sidebar-hover-bg: #121214;
+  --sidebar-btn-bg: #111113;
+  --sidebar-btn-color: #77777d;
+  --avatar-border-color: #2a2a2e;
+
+  /* 상단바 */
+  --topbar-bg: rgb(10 10 11 / 72%);
+  --search-border-color: #222226;
+  --search-icon-color: #5c5c62;
+  --input-focus-border-color: #3a3a40;
+
+  /* 글 목록, 글 */
+  --post-list-text-color: #9e9ea4;
+  --btn-paginator-hover-color: #18181b;
+  --toc-highlight: var(--accent);
+  --toc-popup-border-color: #26262a;
+  --tag-hover: #1c1c20;
+  --tb-odd-bg: #111113;
+  --tb-even-bg: #0d0d0f;
+  --tb-border-color: #1c1c1f;
+  --kbd-bg-color: #141416;
+
+  /* 태그, 카테고리, 아카이브 */
+  --tag-border: #2a2a2e;
+  --tag-shadow: #0a0a0b;
+  --dash-color: #222226;
+  --search-tag-bg: #141416;
+  --categories-border: #1d1d21;
+  --categories-hover-bg: #1a1a1d;
+  --timeline-node-bg: #6e6e74;
+  --timeline-color: #222226;
+
+  /* 코드 */
+  --language-border-color: #1d1d21;
+  --highlight-bg-color: #0e0e10;
+  --inline-code-bg: rgb(255 255 255 / 6%);
+  --code-header-muted-color: #2a2a2e;
+}
+
+/* ---------- 배경: 은은한 점 격자 + 위쪽 빛 번짐 ---------- */
+
+body {
+  background-color: var(--main-bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(150 178 235 / 7%), transparent 70%),
+    radial-gradient(rgb(255 255 255 / 5.5%) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+  background-attachment: fixed;
+}
+
+#main-wrapper,
+#main-wrapper > .container,
+#topbar-wrapper,
+footer {
+  background-color: transparent;
+}
+
+::selection {
+  background: rgb(150 178 235 / 28%);
+  color: #fff;
+}
+
+/* 스크롤바 */
+html {
+  scrollbar-color: #2a2a2e transparent;
+}
+
+/* ---------- 사이드바 ---------- */
+
+#sidebar {
+  border-right: 1px solid var(--sidebar-border-color);
+  background:
+    linear-gradient(180deg, #08080a 0%, #040405 100%);
+
+  .site-title {
+    letter-spacing: -0.5px;
+  }
+
+  .site-subtitle {
+    font-style: normal !important;
+    line-height: 1.5;
+  }
+
+  ul li.nav-item {
+    a.nav-link {
+      border-radius: 8px;
+    }
+
+    &.active a.nav-link {
+      background-color: #131316;
+      box-shadow: inset 2px 0 0 var(--accent);
+    }
+  }
+
+  #avatar {
+    box-shadow: 0 0 0 2px #1a1a1d, 0 0 0 3px #2c2c30;
+  }
+}
+
+/* 사이드바 카테고리 바로가기 */
+.sidebar-cats {
+  padding: 0 1.5rem;
+  margin-top: -0.75rem;
+  margin-bottom: 1.5rem;
+
+  .sidebar-cats-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: #4e4e54;
+    margin: 0 0 0.5rem 1.15rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sidebar-border-color);
+  }
+
+  .sidebar-cat-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 !important;
+  }
+
+  .sidebar-cat a,
+  .sidebar-cat-empty {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.4rem 1.15rem;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    color: var(--sidebar-muted-color);
+    text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+
+    i {
+      font-size: 0.8rem;
+      opacity: 0.8;
+    }
+
+    .name {
+      flex: 1;
+    }
+
+    .cnt {
+      font-size: 0.72rem;
+      color: #55555b;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .sidebar-cat a:hover {
+    background-color: var(--sidebar-hover-bg);
+    color: var(--sidebar-active-color);
+  }
+
+  .sidebar-cat.active a {
+    color: var(--sidebar-active-color);
+    background-color: #131316;
+  }
+
+  .sidebar-cat.is-empty .sidebar-cat-empty {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* ---------- 상단바 ---------- */
+
+#topbar-wrapper {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--main-border-color);
+}
+
+/* ---------- 홈 글 목록 카드 ---------- */
+
+#post-list .card-wrapper {
+  .card {
+    background-color: rgb(16 16 18 / 85%);
+    border: 1px solid #1a1a1d;
+    box-shadow: none;
+    transition: border-color 0.25s, transform 0.25s, background-color 0.25s;
+  }
+
+  &:hover .card {
+    border-color: #2e2e34;
+    background-color: rgb(20 20 23 / 92%);
+    transform: translateY(-2px);
+  }
+
+  .card-title {
+    color: var(--heading-color);
+  }
+}
+
+/* ---------- 글 본문 ---------- */
+
+.content {
+  h2 {
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--main-border-color);
+  }
+
+  blockquote {
+    border-left-color: var(--accent);
+    background: rgb(255 255 255 / 2%);
+    padding: 0.5rem 1rem;
+    border-radius: 0 6px 6px 0;
+  }
+}
+
+div[class^='language-'],
+.highlighter-rouge {
+  border: 1px solid var(--language-border-color);
+}
+
+.post-tags .post-tag,
+.post-tag {
+  border-radius: 999px;
+}
+
+/* ---------- 카테고리 페이지 ---------- */
+
+.cat-intro {
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.cat-card {
+  background: rgb(16 16 18 / 85%);
+  border: 1px solid #1a1a1d;
+  border-radius: 12px;
+  padding: 1.1rem 1.2rem 1.2rem;
+  transition: border-color 0.25s, transform 0.25s;
+
+  &:hover {
+    border-color: #2e2e34;
+    transform: translateY(-2px);
+  }
+
+  &.is-empty {
+    opacity: 0.6;
+  }
+}
+
+.cat-card-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.cat-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+.cat-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.cat-title {
+  display: inline-block;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--heading-color) !important;
+  text-decoration: none;
+  border-bottom: none !important;
+}
+
+a.cat-title:hover {
+  color: var(--accent) !important;
+}
+
+.cat-desc {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted-color);
+  line-height: 1.45;
+}
+
+.cat-count {
+  flex: none;
+  font-size: 0.78rem;
+  color: var(--text-muted-color);
+  border: 1px solid #26262a;
+  border-radius: 999px;
+  padding: 0.05rem 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-subs {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 1rem 0 0;
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid #26262a;
+  color: var(--text-color) !important;
+  text-decoration: none;
+  border-bottom: 1px solid #26262a !important;
+  transition: border-color 0.2s, background-color 0.2s;
+
+  span {
+    color: var(--text-muted-color);
+    font-size: 0.7rem;
+  }
+
+  &.is-empty {
+    color: #55555b !important;
+    border-style: dashed;
+    border-color: #222226 !important;
+  }
+}
+
+a.cat-chip:hover {
+  border-color: var(--accent) !important;
+  background-color: var(--accent-soft);
+}

@@ -2,7 +2,7 @@
 #
 # 사용법 (저장소 폴더에서):
 #   .\new.cmd                                  -> 제목/카테고리/태그를 물어봅니다
-#   .\new.cmd -Title "프로세스와 스레드" -Category "CS, 운영체제" -Tags "os, til"
+#   .\new.cmd -Title "프로세스와 스레드" -Category "공부, 운영체제" -Tags "os, til"
 #   .\new.cmd -Title "프로세스와 스레드" -Slug "process-thread"   -> 주소를 영문으로
 #
 # 만들어진 파일: _posts\YYYY-MM-DD-<slug>.md
@@ -22,9 +22,17 @@ $root = Split-Path -Parent $PSScriptRoot
 if (-not $Title) { $Title = Read-Host "글 제목" }
 if (-not $Title) { Write-Host "제목이 비어 있어 취소했습니다."; exit 1 }
 if (-not $PSBoundParameters.ContainsKey("Category")) {
-  $Category = Read-Host "카테고리 (쉼표로 구분, 예: CS, 운영체제) [엔터 = TIL]"
+  # 큰 분류 목록은 _data/categories.yml 과 맞춰 둡니다.
+  $menu = [ordered]@{ "1" = "공부"; "2" = "AI"; "3" = "코딩테스트"; "4" = "개발기록"; "5" = "일상" }
+  Write-Host "큰 분류:  1) 공부   2) AI   3) 코딩테스트   4) 개발기록   5) 일상"
+  $pick = Read-Host "번호 또는 이름 [엔터 = 1 공부]"
+  if (-not $pick) { $pick = "1" }
+  $top = $menu[$pick.Trim()]
+  if (-not $top) { $top = $pick.Trim() }
+  $sub = Read-Host "작은 분류 (예: 운영체제, 백준, RAG, 프로젝트, 회고) [엔터 = 없음]"
+  if ($sub) { $Category = "$top, $sub" } else { $Category = $top }
 }
-if (-not $Category) { $Category = "TIL" }
+if (-not $Category) { $Category = "공부" }
 if (-not $PSBoundParameters.ContainsKey("Tags")) {
   $Tags = Read-Host "태그 (쉼표로 구분, 엔터 = 없음)"
 }

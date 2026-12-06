@@ -1,0 +1,43 @@
+---
+layout: page
+# 카테고리 페이지 (Chirpy 기본 레이아웃을 대체)
+# 분류 체계는 _data/categories.yml 에서 관리합니다.
+---
+
+{% include lang.html %}
+
+{% assign post_unit = site.data.locales[lang].categories.post_measure.singular
+  | default: site.data.locales[lang].categories.post_measure
+%}
+
+{% assign known_names = '' | split: '' %}
+{% for c in site.data.categories %}
+  {% assign known_names = known_names | push: c.name %}
+{% endfor %}
+
+{%- comment -%} 정의되지 않은 큰 분류도 놓치지 않도록 모아 둡니다. {%- endcomment -%}
+{% assign extra_tops = '' | split: '' %}
+{% for post in site.posts %}
+  {% assign top = post.categories[0] %}
+  {% if top %}
+    {% unless known_names contains top or extra_tops contains top %}
+      {% assign extra_tops = extra_tops | push: top %}
+    {% endunless %}
+  {% endif %}
+{% endfor %}
+
+{% assign groups = site.data.categories %}
+
+<p class="cat-intro text-muted">
+  글은 <strong>큰 분류 → 작은 분류</strong> 두 단계로 정리합니다. 흐린 항목은 아직 글이 없는 분류입니다.
+</p>
+
+<div class="cat-grid">
+  {% for group in groups %}
+    {% include category-card.html name=group.name icon=group.icon desc=group.desc subs=group.subs %}
+  {% endfor %}
+
+  {% for top in extra_tops %}
+    {% include category-card.html name=top icon='fas fa-folder' desc='' subs=empty %}
+  {% endfor %}
+</div>
