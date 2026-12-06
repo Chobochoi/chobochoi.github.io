@@ -1,0 +1,16 @@
+{
+  "files.associations": {
+    "*.html": "liquid"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": {
+      "other": false,
+      "comments": false,
+      "strings": false
+    }
+  },
+  "[powershell]": {
+    "files.encoding": "utf8bom"
+  }
+}

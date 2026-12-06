@@ -1,0 +1,26 @@
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+trim_trailing_whitespace = true
+# Unix-style newlines with a newline ending every file
+end_of_line = lf
+insert_final_newline = true
+
+[*.{js,css,scss}]
+quote_type = single
+
+[*.{yml,yaml}]
+quote_type = double
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.ps1]
+# Windows PowerShell 5.1 이 한글을 읽으려면 BOM 이 필요합니다.
+charset = utf-8-bom
+
+[*.cmd]
+end_of_line = crlf

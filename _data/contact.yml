@@ -1,0 +1,14 @@
+#  The contact options.
+#  icons powered by <https://fontawesome.com/>
+
+- type: github
+  icon: "fab fa-github"
+
+- type: rss
+  icon: "fas fa-rss"
+  noblank: true
+# 이메일을 사이드바에 표시하려면 _config.yml 의 social.email 을 채운 뒤 아래 주석을 해제하세요.
+#
+# - type: email
+#   icon: "fas fa-envelope"
+#   noblank: true
