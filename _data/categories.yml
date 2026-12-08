@@ -29,7 +29,7 @@
 - name: 개발기록
   icon: fas fa-laptop-code
   desc: 프로젝트 진행, 트러블슈팅, 개발 환경 설정
-  subs: [프로젝트, 트러블슈팅, 개발환경]
+  subs: [프로젝트, 공공잡허브 (가안), 트러블슈팅, 개발환경]
 
 - name: 일상
   icon: fas fa-mug-hot
